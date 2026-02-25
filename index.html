@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BuildViral.in — Turn Ideas Into Viral Videos</title>
+<meta name="description" content="BuildViral.in helps creators and brands transform raw footage into engaging, high-retention videos designed for modern social media platforms.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #008080;
+    --secondary: #66b2b2;
+    --accent: #b2d8d8;
+    --dark1: #006666;
+    --dark2: #004c4c;
+    --bg: #050f0f;
+    --bg2: #071414;
+    --text: #e8f4f4;
+    --muted: #8ab8b8;
+    --card-bg: rgba(0,128,128,0.06);
+    --border: rgba(0,128,128,0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CURSOR */
+  .cursor {
+    position: fixed; width: 12px; height: 12px;
+    background: var(--primary); border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    position: fixed; width: 36px; height: 36px;
+    border: 1.5px solid var(--secondary); border-radius: 50%;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.18s ease;
+    mix-blend-mode: screen;
+  }
+  body:has(a:hover) .cursor { width: 20px; height: 20px; background: var(--accent); }
+  body:has(a:hover) .cursor-ring { width: 52px; height: 52px; border-color: var(--accent); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.2rem 5vw;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(5,15,15,0.7);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.35rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    text-decoration: none;
+    letter-spacing: -0.5px;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 0.88rem;
+    font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase;
+    transition: color 0.25s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px;
+    background: var(--primary); transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    padding: 0.55rem 1.4rem;
+    background: linear-gradient(135deg, var(--primary), var(--dark1));
+    border: none; border-radius: 100px; color: white;
+    font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 500;
+    cursor: none; text-decoration: none;
+    transition: all 0.3s; box-shadow: 0 0 20px rgba(0,128,128,0.3);
+  }
+  .nav-cta:hover { box-shadow: 0 0 35px rgba(0,128,128,0.6); transform: translateY(-1px); }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: none; }
+  .hamburger span { width: 24px; height: 2px; background: var(--accent); transition: all 0.3s; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 8rem 5vw 5rem;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(0,128,128,0.13) 0%, transparent 65%),
+                radial-gradient(ellipse 50% 40% at 20% 80%, rgba(0,102,102,0.1) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 80% 10%, rgba(102,178,178,0.06) 0%, transparent 55%);
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: linear-gradient(var(--primary) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--primary) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-noise {
+    position: absolute; inset: 0; opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px;
+  }
+
+  /* Floating orbs */
+  .orb {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); pointer-events: none;
+    animation: float 8s ease-in-out infinite;
+  }
+  .orb1 { width: 500px; height: 500px; background: rgba(0,128,128,0.08); top: -100px; right: -100px; animation-delay: 0s; }
+  .orb2 { width: 350px; height: 350px; background: rgba(0,102,102,0.07); bottom: 0; left: -80px; animation-delay: -3s; }
+  .orb3 { width: 250px; height: 250px; background: rgba(102,178,178,0.05); top: 40%; left: 40%; animation-delay: -5s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 780px; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.4rem 1rem; margin-bottom: 2rem;
+    background: rgba(0,128,128,0.12); border: 1px solid var(--border);
+    border-radius: 100px; font-size: 0.8rem; color: var(--secondary);
+    font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-badge::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--primary); animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 800; line-height: 1.02;
+    letter-spacing: -0.03em; margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  .hero h1 .line2 {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  .hero p {
+    font-size: clamp(1rem, 2vw, 1.2rem); color: var(--muted);
+    line-height: 1.7; max-width: 540px; margin-bottom: 2.5rem;
+    font-weight: 300; animation: fadeUp 0.8s 0.28s ease both;
+  }
+
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .btn-primary {
+    padding: 0.85rem 2.2rem;
+    background: linear-gradient(135deg, var(--primary), var(--dark1));
+    border: none; border-radius: 100px; color: white;
+    font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 500;
+    cursor: none; text-decoration: none;
+    box-shadow: 0 0 30px rgba(0,128,128,0.4);
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .btn-primary::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 0 50px rgba(0,128,128,0.6); }
+  .btn-primary:hover::after { opacity: 1; }
+
+  .btn-outline {
+    padding: 0.85rem 2.2rem;
+    background: transparent;
+    border: 1.5px solid var(--border); border-radius: 100px;
+    color: var(--secondary); font-family: 'DM Sans', sans-serif;
+    font-size: 1rem; font-weight: 500; cursor: none; text-decoration: none;
+    transition: all 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--primary); color: var(--accent); background: rgba(0,128,128,0.08); transform: translateY(-3px); }
+
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.55s ease both;
+  }
+  .stat-item { display: flex; flex-direction: column; gap: 0.3rem; }
+  .stat-num {
+    font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* SECTION COMMONS */
+  section { padding: 7rem 5vw; position: relative; }
+  .section-tag {
+    display: inline-block; font-size: 0.75rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.12em; color: var(--primary);
+    margin-bottom: 0.8rem; padding: 0.3rem 0.9rem;
+    background: rgba(0,128,128,0.1); border-radius: 100px;
+    border: 1px solid rgba(0,128,128,0.2);
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif; font-size: clamp(2rem, 4.5vw, 3.5rem);
+    font-weight: 800; line-height: 1.1; letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  .section-title .teal {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .section-sub { color: var(--muted); font-size: 1.05rem; max-width: 520px; line-height: 1.7; font-weight: 300; }
+
+  .divider {
+    width: 60px; height: 3px;
+    background: linear-gradient(90deg, var(--primary), transparent);
+    margin: 1.5rem 0; border-radius: 2px;
+  }
+
+  /* PORTFOLIO */
+  .portfolio { background: var(--bg2); }
+
+  .portfolio-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem; margin-top: 3.5rem;
+  }
+
+  .video-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+    transition: all 0.4s ease;
+    position: relative;
+  }
+  .video-card:hover { transform: translateY(-8px); border-color: var(--primary); box-shadow: 0 20px 60px rgba(0,128,128,0.2); }
+
+  .video-thumb {
+    width: 100%; aspect-ratio: 16/9;
+    background: linear-gradient(135deg, var(--dark2), var(--bg));
+    position: relative; overflow: hidden; cursor: none;
+  }
+  .video-thumb-inner {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 0.5rem;
+  }
+  .play-btn {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--dark1));
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 30px rgba(0,128,128,0.5);
+    transition: all 0.3s;
+  }
+  .video-card:hover .play-btn { transform: scale(1.15); box-shadow: 0 0 50px rgba(0,128,128,0.7); }
+  .play-btn svg { width: 22px; height: 22px; fill: white; margin-left: 3px; }
+  .video-tag {
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--secondary); font-weight: 500;
+  }
+
+  .video-thumb-bg {
+    position: absolute; inset: 0; opacity: 0.4;
+  }
+  .vt1 { background: radial-gradient(circle at 30% 60%, rgba(0,128,128,0.4), transparent 60%), radial-gradient(circle at 80% 20%, rgba(0,102,102,0.3), transparent 50%); }
+  .vt2 { background: radial-gradient(circle at 70% 40%, rgba(0,128,128,0.35), transparent 55%), radial-gradient(circle at 20% 80%, rgba(102,178,178,0.2), transparent 50%); }
+  .vt3 { background: radial-gradient(circle at 50% 50%, rgba(0,76,76,0.5), transparent 60%), radial-gradient(circle at 90% 10%, rgba(0,128,128,0.3), transparent 40%); }
+  .vt4 { background: radial-gradient(circle at 20% 30%, rgba(0,128,128,0.4), transparent 55%), radial-gradient(circle at 80% 70%, rgba(178,216,216,0.1), transparent 45%); }
+
+  /* animated lines on thumbs */
+  .scan-line {
+    position: absolute; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    animation: scan 3s ease-in-out infinite;
+    top: 0;
+  }
+  @keyframes scan {
+    0% { top: 0; opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+  }
+
+  .video-info { padding: 1.2rem 1.4rem; }
+  .video-info h3 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .video-info p { font-size: 0.85rem; color: var(--muted); font-weight: 300; line-height: 1.5; }
+
+  .video-meta {
+    display: flex; gap: 0.8rem; margin-top: 0.8rem; flex-wrap: wrap;
+  }
+  .meta-chip {
+    font-size: 0.72rem; padding: 0.2rem 0.7rem;
+    background: rgba(0,128,128,0.1); border: 1px solid rgba(0,128,128,0.2);
+    border-radius: 100px; color: var(--secondary);
+  }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem; margin-top: 3.5rem;
+  }
+  .service-card {
+    padding: 2rem; background: var(--card-bg);
+    border: 1px solid var(--border); border-radius: 20px;
+    transition: all 0.4s; position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(0,128,128,0.08), transparent);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .service-card:hover { transform: translateY(-6px); border-color: var(--primary); box-shadow: 0 15px 50px rgba(0,128,128,0.18); }
+  .service-card:hover::before { opacity: 1; }
+
+  .service-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--primary), var(--dark1));
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.4rem;
+    box-shadow: 0 8px 24px rgba(0,128,128,0.3);
+  }
+  .service-icon svg { width: 26px; height: 26px; stroke: white; fill: none; stroke-width: 1.8; }
+  .service-card h3 { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.7rem; }
+  .service-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.65; font-weight: 300; }
+
+  /* WHY US */
+  .why { background: var(--bg2); }
+  .why-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.5rem; margin-top: 3.5rem;
+  }
+  .why-card {
+    padding: 1.8rem; border-radius: 18px;
+    background: var(--card-bg); border: 1px solid var(--border);
+    transition: all 0.4s;
+    display: flex; flex-direction: column; gap: 0.8rem;
+  }
+  .why-card:hover { border-color: var(--primary); transform: translateY(-5px); }
+  .why-num {
+    font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800; line-height: 1;
+    background: linear-gradient(135deg, rgba(0,128,128,0.3), rgba(0,128,128,0.1));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .why-card h3 { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; }
+  .why-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.65; font-weight: 300; }
+
+  /* ABOUT */
+  .about-wrap {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    align-items: center; margin-top: 2rem;
+  }
+  .about-visual {
+    position: relative; aspect-ratio: 1/1; max-width: 460px;
+  }
+  .about-blob {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--dark2), var(--bg));
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    border: 1px solid var(--border);
+    animation: morph 8s ease-in-out infinite;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  @keyframes morph {
+    0%, 100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+    25% { border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%; }
+    50% { border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%; }
+    75% { border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%; }
+  }
+  .about-blob-inner {
+    text-align: center; padding: 2rem;
+  }
+  .about-blob svg { width: 80px; height: 80px; opacity: 0.4; }
+  .about-blob-text {
+    font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-top: 1rem;
+  }
+
+  .about-float {
+    position: absolute; padding: 0.8rem 1.2rem;
+    background: rgba(5,15,15,0.9); border: 1px solid var(--border);
+    border-radius: 12px; backdrop-filter: blur(10px);
+    font-size: 0.82rem; font-weight: 500; color: var(--secondary);
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .af1 { bottom: 10%; left: -20px; animation: floatChip 4s ease-in-out infinite; }
+  .af2 { top: 10%; right: -20px; animation: floatChip 4s ease-in-out infinite 2s; }
+  @keyframes floatChip { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  .af-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
+
+  .about-text { }
+  .about-text h2 { font-family: 'Syne', sans-serif; font-size: 2.5rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 1.2rem; }
+  .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 1rem; font-weight: 300; font-size: 1rem; }
+
+  /* PROCESS */
+  .process { background: var(--bg2); }
+  .process-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    margin-top: 3.5rem; position: relative;
+  }
+  .process-steps::before {
+    content: ''; position: absolute; top: 40px; left: 10%; right: 10%;
+    height: 1px; background: linear-gradient(90deg, transparent, var(--primary), var(--primary), transparent);
+    opacity: 0.35;
+  }
+  .step {
+    padding: 0 1.5rem; text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 1rem;
+  }
+  .step-num {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--dark2), var(--bg));
+    border: 1.5px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800;
+    color: var(--primary); position: relative; z-index: 1;
+    transition: all 0.4s;
+  }
+  .step:hover .step-num { background: linear-gradient(135deg, var(--primary), var(--dark1)); color: white; border-color: var(--primary); box-shadow: 0 0 30px rgba(0,128,128,0.4); }
+  .step h3 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; }
+  .step p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; font-weight: 300; }
+
+  /* CONTACT */
+  .contact-wrap {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    align-items: start; margin-top: 2rem;
+  }
+  .contact-left h2 { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 1.2rem; }
+  .contact-left p { color: var(--muted); line-height: 1.75; font-weight: 300; margin-bottom: 2rem; }
+
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.4rem;
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 14px; text-decoration: none; color: var(--text);
+    transition: all 0.3s;
+  }
+  .contact-link:hover { border-color: var(--primary); background: rgba(0,128,128,0.1); transform: translateX(5px); }
+  .contact-link-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary), var(--dark1));
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .contact-link-icon svg { width: 22px; height: 22px; stroke: white; fill: none; stroke-width: 1.8; }
+  .contact-link-text { display: flex; flex-direction: column; gap: 0.15rem; }
+  .contact-link-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .contact-link-value { font-size: 0.95rem; font-weight: 500; }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .form-group label { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    padding: 0.85rem 1.1rem;
+    background: rgba(0,128,128,0.05); border: 1px solid var(--border);
+    border-radius: 10px; color: var(--text);
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+    outline: none; transition: all 0.3s;
+    -webkit-appearance: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(0,128,128,0.15); }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(138,184,184,0.4); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  /* FOOTER */
+  footer {
+    padding: 3rem 5vw;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;
+  }
+  .footer-logo {
+    font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .footer-copy { font-size: 0.82rem; color: var(--muted); }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a { font-size: 0.82rem; color: var(--muted); text-decoration: none; transition: color 0.25s; }
+  .footer-links a:hover { color: var(--accent); }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Mobile menu */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .about-wrap, .contact-wrap { grid-template-columns: 1fr; gap: 3rem; }
+    .process-steps { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .process-steps::before { display: none; }
+    .about-visual { max-width: 340px; margin: 0 auto; }
+  }
+  @media (max-width: 600px) {
+    .hero-stats { gap: 2rem; }
+    .process-steps { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; }
+    .footer-links { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">BuildViral.in</a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hire Me</a>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-noise"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ Video Editing Studio</div>
+    <h1>Turn Ideas Into<br><span class="line2">Viral Videos.</span></h1>
+    <p>I create engaging reels, shorts, and promotional videos designed to capture attention and grow brands across every platform.</p>
+    <div class="hero-btns">
+      <a href="#work" class="btn-primary">View Work →</a>
+      <a href="#contact" class="btn-outline">Hire Me</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">150+</span>
+        <span class="stat-label">Videos Edited</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">50+</span>
+        <span class="stat-label">Happy Clients</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">10M+</span>
+        <span class="stat-label">Views Generated</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+
+<section class="portfolio" id="work">
+  <div class="section-tag">Portfolio</div>
+  <h2 class="section-title">Editing Styles &<br><span class="teal">Sample Work</span></h2>
+  <div class="divider"></div>
+  <p class="section-sub">Every edit is crafted to maximize engagement, retention, and virality for your specific audience.</p>
+
+  <a href="https://drive.google.com/drive/folders/1cQstdBzuje6TW-XOwkSXF0eNNFk0oanD"
+   target="_blank"
+   class="btn-outline"
+   style="margin-top:1.5rem;display:inline-flex;">
+  View Full Portfolio (Drive) →
+</a>
+
+  <div class="portfolio-grid">
+    <!-- Card 1 -->
+    <div class="video-card reveal reveal-delay-1"
+onclick="openVideo('')">
+      <div class="video-thumb">
+        <div class="video-thumb-bg vt1"></div>
+        <div class="scan-line"></div>
+        <div class="video-thumb-inner">
+          <div class="play-btn">
+            <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <span class="video-tag">Reels / Shorts</span>
+        </div>
+      </div>
+      <div class="video-info">
+        <h3>Reel Style Editing</h3>
+        <p>Fast-paced, trend-aligned cuts with dynamic transitions and viral audio sync for maximum reach.</p>
+        <div class="video-meta">
+          <span class="meta-chip">Instagram</span>
+          <span class="meta-chip">TikTok</span>
+          <span class="meta-chip">60s Format</span>
+        </div>
+      </div>
+    </div>
+    <!-- Card 2 -->
+    <div class="video-card reveal reveal-delay-1"
+onclick="openVideo('https://youtube.com/shorts/')">
+      <div class="video-thumb">
+        <div class="video-thumb-bg vt2"></div>
+        <div class="scan-line" style="animation-delay:-1s"></div>
+        <div class="video-thumb-inner">
+          <div class="play-btn">
+            <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <span class="video-tag">Business Promo</span>
+        </div>
+      </div>
+      <div class="video-info">
+        <h3>Business Promo Edit</h3>
+        <p>Professional brand storytelling that builds trust, drives conversions and communicates your value.</p>
+        <div class="video-meta">
+          <span class="meta-chip">Brand Film</span>
+          <span class="meta-chip">LinkedIn</span>
+          <span class="meta-chip">30-90s</span>
+        </div>
+      </div>
+    </div>
+    <!-- Card 3 -->
+    <div class="video-card reveal reveal-delay-2">
+      <div class="video-thumb">
+        <div class="video-thumb-bg vt3"></div>
+        <div class="scan-line" style="animation-delay:-2s"></div>
+        <div class="video-thumb-inner">
+          <div class="play-btn">
+            <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <span class="video-tag">Cinematic</span>
+        </div>
+      </div>
+      <div class="video-info">
+        <h3>Cinematic Short Edit</h3>
+        <p>Emotional, story-driven edits with colour grading, music sync and cinematic pacing that captivates.</p>
+        <div class="video-meta">
+          <span class="meta-chip">YouTube</span>
+          <span class="meta-chip">Cinematic</span>
+          <span class="meta-chip">Color Grade</span>
+        </div>
+      </div>
+    </div>
+    <!-- Card 4 -->
+    <div class="video-card reveal reveal-delay-3">
+      <div class="video-thumb">
+        <div class="video-thumb-bg vt4"></div>
+        <div class="scan-line" style="animation-delay:-0.5s"></div>
+        <div class="video-thumb-inner">
+          <div class="play-btn">
+            <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <span class="video-tag">Viral Format</span>
+        </div>
+      </div>
+      <div class="video-info">
+        <h3>Social Media Viral Format</h3>
+        <p>Algorithm-optimised formats with hooks, captions, and engagement triggers built for virality.</p>
+        <div class="video-meta">
+          <span class="meta-chip">Hook Strategy</span>
+          <span class="meta-chip">Captions</span>
+          <span class="meta-chip">All Platforms</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-tag">Services</div>
+  <h2 class="section-title">What I <span class="teal">Create</span></h2>
+  <div class="divider"></div>
+  <p class="section-sub">From quick reels to long-form YouTube content — every format, every platform.</p>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+      </div>
+      <h3>Short-form Editing</h3>
+      <p>Reels, Shorts, and TikToks edited with precision. Fast cuts, trending audio, and retention-first storytelling built to stop the scroll.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+      </div>
+      <h3>YouTube Video Editing</h3>
+      <p>Long-form YouTube content with structured pacing, b-roll integration, color grading and chapters that keep viewers watching.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      </div>
+      <h3>Social Media Content</h3>
+      <p>Platform-native editing for Instagram, Facebook, LinkedIn and more — each format optimised for its unique algorithm and audience.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      </div>
+      <h3>Viral Style Re-creation</h3>
+      <p>Identify trending formats and re-create them for your brand. Stay relevant, ride trends, and consistently break into the algorithm.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE -->
+<section class="why" id="why">
+  <div class="section-tag">Why BuildViral</div>
+  <h2 class="section-title">Editing That<br><span class="teal">Gets Results</span></h2>
+  <div class="divider"></div>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-num">01</div>
+      <h3>Trend-Based Editing</h3>
+      <p>Every edit is informed by what's actually working right now. Trends, formats, hooks — always fresh, always relevant.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-1">
+      <div class="why-num">02</div>
+      <h3>Fast Turnaround</h3>
+      <p>Most projects delivered within 24–48 hours without sacrificing quality. Speed is a competitive advantage.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-2">
+      <div class="why-num">03</div>
+      <h3>Retention Focused</h3>
+      <p>Hooks, pacing and structure are all engineered to maximise watch-time and signal the algorithm to push your content.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-3">
+      <div class="why-num">04</div>
+      <h3>Viral Storytelling</h3>
+      <p>Modern narrative techniques that emotionally engage audiences and turn passive viewers into loyal followers and customers.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-wrap">
+    <div class="about-visual reveal">
+      <div class="about-blob">
+        <div class="about-blob-inner">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color:var(--primary);width:70px;height:70px;stroke-width:1">
+            <path d="M15 10l4.553-2.277A1 1 0 0121 8.624v6.752a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/>
+          </svg>
+          <div class="about-blob-text">BuildViral.in</div>
+        </div>
+      </div>
+      <div class="about-float af1">
+        <div class="af-dot" style="background:#00e5b0"></div>
+        Available for Projects
+      </div>
+      <div class="about-float af2">
+        <div class="af-dot"></div>
+        150+ Videos Delivered
+      </div>
+    </div>
+    <div class="about-text reveal reveal-delay-1">
+      <div class="section-tag">About</div>
+      <h2>The Studio Behind <span style="background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Viral Content</span></h2>
+      <div class="divider"></div>
+      <p>BuildViral.in helps creators and brands transform raw footage into engaging, high-retention videos designed for modern social media platforms.</p>
+      <p>I combine creative storytelling with data-driven editing techniques — every cut, every transition, every second of your video is intentional and designed to perform. Whether you're a solo creator or an established brand, I bring the same premium attention to your content.</p>
+      <p>Based in India, serving clients worldwide. If you have footage, I have the vision to make it go viral.</p>
+      <a href="#contact" class="btn-primary" style="display:inline-flex;margin-top:1.5rem">Let's Work Together →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div style="text-align:center;max-width:600px;margin:0 auto">
+    <div class="section-tag">Process</div>
+    <h2 class="section-title">From Raw Footage to<br><span class="teal">Ready to Publish</span></h2>
+    <div class="divider" style="margin:1.5rem auto"></div>
+    <p class="section-sub" style="max-width:none">Four clear steps. Zero confusion. Just results.</p>
+  </div>
+  <div class="process-steps">
+    <div class="step reveal">
+      <div class="step-num">1</div>
+      <h3>Share Your Idea</h3>
+      <p>Send your raw footage, brief, and references. Tell me what you're trying to achieve and who you're talking to.</p>
+    </div>
+    <div class="step reveal reveal-delay-1">
+      <div class="step-num">2</div>
+      <h3>Editing & Direction</h3>
+      <p>I dive in — structuring, cutting, pacing, adding motion, music, and visual flair aligned with your brand and platform.</p>
+    </div>
+    <div class="step reveal reveal-delay-2">
+      <div class="step-num">3</div>
+      <h3>Delivery & Revisions</h3>
+      <p>Receive your edited video for review. Up to 2 rounds of revisions to ensure it's exactly what you envisioned.</p>
+    </div>
+    <div class="step reveal reveal-delay-3">
+      <div class="step-num">4</div>
+      <h3>Ready to Publish</h3>
+      <p>Final export optimised for your platform with all the right specs, captions, and thumbnails ready to go.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="contact-left reveal">
+      <div class="section-tag">Contact</div>
+      <h2>Let's Build<br><span style="background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Something Viral</span></h2>
+      <div class="divider"></div>
+      <p>Ready to take your video content to the next level? Let's talk about your project and turn your vision into content that captivates and converts.</p>
+      <div class="contact-links">
+        <a href="https://wa.me/917058608716" class="contact-link" target="_blank">
+          <div class="contact-link-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          </div>
+          <div class="contact-link-text">
+            <span class="contact-link-label">WhatsApp</span>
+            <span class="contact-link-value">+91 70586 08716</span>
+          </div>
+        </a>
+        <a href="mailto:support@buildviral.in" class="contact-link">
+          <div class="contact-link-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div class="contact-link-text">
+            <span class="contact-link-label">Email</span>
+            <span class="contact-link-value">support@buildviral.in</span>
+          </div>
+        </a>
+        <a href="https://instagram.com/manipulation_dark" class="contact-link" target="_blank">
+          <div class="contact-link-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </div>
+          <div class="contact-link-text">
+            <span class="contact-link-label">Instagram</span>
+            <span class="contact-link-value">@manipulation_dark</span>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-1">
+   <!-- GOOGLE FONT (add in <head> if not already added) -->
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  .viral-form-wrapper {
+    background: linear-gradient(145deg, #004c4c, #050f0f);
+    padding: 3rem;
+    border-radius: 24px;
+    border: 1px solid rgba(0,128,128,0.25);
+    box-shadow: 0 25px 80px rgba(0,128,128,0.15);
+    max-width: 600px;
+    margin: 0 auto;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .viral-form-wrapper h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: #b2d8d8;
+  }
+
+  .viral-form-wrapper p {
+    color: #66b2b2;
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+  }
+
+  .viral-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .viral-form label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #66b2b2;
+    font-weight: 600;
+  }
+
+  .viral-form input,
+  .viral-form textarea {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    border-radius: 12px;
+    border: 1px solid rgba(0,128,128,0.3);
+    background: rgba(0,128,128,0.06);
+    color: #b2d8d8;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.3s ease;
+  }
+
+  .viral-form input:focus,
+  .viral-form textarea:focus {
+    border-color: #008080;
+    box-shadow: 0 0 0 3px rgba(0,128,128,0.25);
+    background: rgba(0,128,128,0.12);
+  }
+
+  .viral-form textarea {
+    min-height: 140px;
+    resize: vertical;
+  }
+
+  .viral-form button {
+    margin-top: 0.5rem;
+    padding: 1rem;
+    border-radius: 100px;
+    border: none;
+    background: linear-gradient(135deg, #008080, #006666);
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 35px rgba(0,128,128,0.4);
+  }
+
+  .viral-form button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 50px rgba(0,128,128,0.6);
+  }
+
+  @media (max-width: 600px) {
+    .viral-form-wrapper {
+      padding: 2rem;
+    }
+  }
+</style>
+
+<div class="viral-form-wrapper">
+  <h2>Let's Build Something Viral</h2>
+  <p>Tell me about your project and I’ll get back within 24 hours.</p>
+
+  <form
+    action="https://formspree.io/f/xeelvoyw"
+    method="POST"
+    class="viral-form"
+  >
+    <input type="hidden" name="_next" value="/thank-you.html">
+  <input type="hidden" name="_captcha" value="false">
+
+    <div>
+      <label>Your Email</label>
+      <input type="email" name="email" placeholder="you@example.com" required>
+    </div>
+
+    <div>
+      <label>Your Message</label>
+      <textarea name="message" placeholder="Describe your project, goals, and platform..." required></textarea>
+    </div>
+
+    <button type="submit">Send Message →</button>
+  </form>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">BuildViral.in</div>
+  <p class="footer-copy">© 2026 BuildViral.in — All rights reserved.</p>
+  <div class="footer-links">
+    <a href="#work">Work</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <p class="footer-serve">Proudly Serving Clients Worldwide 🌍</p>
+</footer>
+<!-- VIDEO MODAL -->
+<div id="videoModal" style="
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.9);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+">
+  <div style="
+    aspect-ratio:9/16;
+    max-width:420px;
+    width:90%;
+    position:relative;
+  ">
+    <iframe
+      id="videoFrame"
+      width="100%"
+      height="100%"
+      frameborder="0"
+      allow="autoplay; fullscreen"
+      allowfullscreen>
+    </iframe>
+
+    <button onclick="closeVideo()" style="
+      position:absolute;
+      top:-50px;
+      right:0;
+      background:none;
+      border:none;
+      color:white;
+      font-size:28px;
+      cursor:pointer;
+    ">✕</button>
+  </div>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    setTimeout(() => {
+      ring.style.left = e.clientX + 'px';
+      ring.style.top = e.clientY + 'px';
+    }, 60);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    nav.style.background = window.scrollY > 60
+      ? 'rgba(5,15,15,0.95)' : 'rgba(5,15,15,0.7)';
+  });
+
+  // Form
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('form-success').style.display = 'block';
+    e.target.reset();
+    setTimeout(() => document.getElementById('form-success').style.display = 'none', 5000);
+  }
+
+  // Animated counter
+  function animateCount(el, target, suffix='') {
+    let current = 0;
+    const inc = target / 50;
+    const timer = setInterval(() => {
+      current += inc;
+      if (current >= target) { current = target; clearInterval(timer); }
+      el.textContent = Math.floor(current) + suffix;
+    }, 40);
+  }
+  const statObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const nums = e.target.querySelectorAll('.stat-num');
+        nums.forEach(n => {
+          const txt = n.textContent;
+          if (txt.includes('150')) animateCount(n, 150, '+');
+          else if (txt.includes('50')) animateCount(n, 50, '+');
+          else if (txt.includes('10M')) { n.textContent = '0M+'; animateCount({set: v => n.textContent = v+'M+'}, 10, ''); n.textContent = '10M+'; }
+        });
+        statObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  const heroEl = document.querySelector('.hero-stats');
+  if (heroEl) statObserver.observe(heroEl);
+</script>
+</body>
+</html>
